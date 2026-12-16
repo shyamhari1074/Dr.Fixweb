@@ -1,0 +1,15 @@
+target_url = "http://localhost:5000/"
+allowed_origins = ["http://localhost:5000"]
+authorized_by = "Test User, QA Engineer"
+authorization_note = "Local test fixture app for integration testing"
+environment = "test"
+allow_mutating_requests = true
+
+max_depth = 2
+max_pages = 20
+max_steps = 50
+max_wall_seconds = 300
+min_request_interval_ms = 100
+
+respect_robots_txt = false
+exclude_path_patterns = []

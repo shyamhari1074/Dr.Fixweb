@@ -1,0 +1,30 @@
+# BugHunter Scope Configuration
+# Copy this file to scope.toml and fill in your authorized target details.
+# NEVER commit scope.toml with real credentials or sensitive targets.
+
+target_url = "https://staging.example.edu/"
+allowed_origins = ["https://staging.example.edu"]
+authorized_by = "Your Name, Role"
+authorization_note = "Written approval from site owner dated YYYY-MM-DD"
+environment = "staging"  # production | staging | test
+allow_mutating_requests = false  # Only honored when environment != 'production'
+
+# Crawl limits
+max_depth = 3
+max_pages = 50
+max_steps = 80
+max_wall_seconds = 1800
+min_request_interval_ms = 500
+
+# Behavior
+respect_robots_txt = true
+exclude_path_patterns = [
+    "/admin/.*",
+    "/api/.*",
+    "/logout",
+    "/delete.*",
+]
+
+# Optional: Path to Playwright storage_state.json for authenticated crawling
+# This file is NEVER sent to the LLM
+# storage_state_path = "./auth/state.json"

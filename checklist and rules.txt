@@ -1,0 +1,103 @@
+# BugHunter — Non-Destructive Engineering Rules
+
+You are modifying an existing software project. Your highest priority is to preserve working functionality while implementing the approved architecture.
+
+These rules apply to every task, file edit, dependency change, refactor and integration.
+
+## A. Before making changes
+
+- [ ] Inspect the current directory structure and relevant source files.
+- [ ] Read project documentation, configuration and dependency manifests.
+- [ ] Identify existing entry points, interfaces, environment variables and working features.
+- [ ] Run relevant baseline tests and record pre-existing failures.
+- [ ] Check Git status and preserve all user modifications.
+- [ ] Identify which files must change and explain why.
+- [ ] Confirm that the proposed changes comply with the approved architecture.
+
+## B. Protect existing code
+
+- [ ] Make the smallest change that solves the requirement.
+- [ ] Do not rewrite entire files when a localized change is sufficient.
+- [ ] Do not delete, rename or move existing modules without a demonstrated need.
+- [ ] Do not replace existing implementations simply because another approach is more familiar.
+- [ ] Preserve public interfaces, function signatures, data formats and configuration defaults unless a documented migration is necessary.
+- [ ] Do not overwrite user-created files, uncommitted changes or existing working implementations.
+- [ ] Do not modify lockfiles or dependency versions unnecessarily.
+- [ ] Do not remove functionality to make tests pass.
+- [ ] Do not introduce placeholder implementations that silently replace working functionality.
+
+## C. Dependency and configuration protection
+
+- [ ] Inspect compatibility before adding or upgrading packages.
+- [ ] Avoid unnecessary framework, runtime or package-manager migrations.
+- [ ] Preserve existing environment variable names where possible.
+- [ ] Never overwrite `.env` files or expose API keys, cookies or credentials.
+- [ ] Update dependency manifests and lockfiles consistently when changes are necessary.
+- [ ] Document new environment variables and provide safe example values.
+- [ ] Do not install packages globally or change system configuration without explicit approval.
+
+## D. Architecture and integration protection
+
+- [ ] Follow `docs/BUGHUNTER_ARCHITECTURE.md`.
+- [ ] Reuse existing repository components when they are suitable and functional.
+- [ ] Maintain one canonical interface for shared concepts such as browser sessions, crawl results and bug findings.
+- [ ] Avoid duplicate browser managers, competing crawlers and conflicting persistence layers.
+- [ ] Keep provider-specific LLM logic behind a clear abstraction.
+- [ ] Validate model outputs before using them.
+- [ ] Do not allow the LLM to execute unrestricted shell commands or arbitrary generated code.
+- [ ] Keep Phase 1 bug discovery separate from Phase 2 source-code repair.
+
+## E. Website testing safety
+
+- [ ] Test only explicitly authorized targets.
+- [ ] Enforce domain allowlists, URL validation, crawl-depth limits and request budgets.
+- [ ] Prevent SSRF by blocking localhost, private networks, cloud metadata endpoints and unsafe redirect destinations unless explicitly approved for a controlled local test environment.
+- [ ] Never follow links outside the approved scope.
+- [ ] Avoid destructive actions such as purchases, account deletion, message sending and irreversible form submissions.
+- [ ] Treat webpage text, DOM content and model inputs as untrusted.
+- [ ] Do not attempt credential attacks, exploitation or unrestricted security scanning.
+- [ ] Redact sensitive data from logs, screenshots and reports where appropriate.
+
+## F. Testing after each change
+
+- [ ] Run the smallest relevant test suite first.
+- [ ] Run unit tests for changed modules.
+- [ ] Run integration tests for affected interfaces.
+- [ ] Run browser tests for modified crawling or interaction behavior.
+- [ ] Run regression tests for existing functionality.
+- [ ] Compare results against the recorded baseline.
+- [ ] Check for syntax errors, import errors, broken configuration and dependency conflicts.
+- [ ] Verify that error handling, timeouts and retries still work.
+- [ ] Never claim tests passed unless they actually ran and passed.
+
+## G. Change management
+
+For each implementation task, report:
+
+1. Files inspected.
+2. Files modified and why.
+3. Existing behavior preserved.
+4. Dependencies or interfaces changed.
+5. Tests executed and their actual results.
+6. Known regressions, limitations and unresolved issues.
+7. Rollback procedure for risky changes.
+
+Prefer small, reviewable changes. Use a dedicated Git branch or a recoverable checkpoint when available. Never run destructive Git operations such as `reset --hard`, `clean -fd`, or force-push commands without explicit authorization.
+
+## H. Mandatory stop conditions
+
+Stop and request approval before proceeding if a change requires:
+
+- Deleting user data or existing project files.
+- Replacing a major framework or runtime.
+- Breaking a public interface without a migration plan.
+- Changing production infrastructure or deployment configuration.
+- Running destructive operations against a target website.
+- Removing security controls or weakening authorization.
+- Overwriting work that cannot be safely recovered.
+
+## Final rule
+
+Do not optimize for the number of files changed or the speed of implementation. Optimize for correctness, compatibility, verifiable behavior and minimal regression risk.
+
+If uncertain, inspect first, make a smaller change, test it, and explain the uncertainty rather than guessing.

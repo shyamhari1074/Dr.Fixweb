@@ -1,0 +1,58 @@
+[tool.poetry]
+name = "bughunter"
+version = "0.1.0"
+description = "Autonomous website bug-discovery agent (Phase 1)"
+authors = ["BugHunter Team"]
+readme = "README.md"
+packages = [{include = "bughunter", from = "src"}]
+
+[tool.poetry.dependencies]
+python = "^3.12"
+playwright = "==1.62.0"
+pydantic = "^2.10.0"
+openai = "^1.57.0"
+jinja2 = "^3.1.4"
+typer = "^0.12.0"
+rich = "^13.9.0"
+python-dotenv = "^1.0.1"
+pytest = "^8.3.0"
+pytest-asyncio = "^0.24.0"
+pytest-timeout = "^2.4.0"
+
+[tool.poetry.group.dev.dependencies]
+ruff = "^0.8.0"
+mypy = "^1.13.0"
+pytest-cov = "^6.0.0"
+types-jinja2 = "^2.11.9"
+
+[tool.poetry.scripts]
+bughunter = "bughunter.cli:app"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+addopts = "-v --tb=short"
+
+[tool.coverage.run]
+source = ["src/bughunter"]
+omit = ["*/tests/*", "src/bughunter/cli.py"]
+
+[tool.coverage.report]
+fail_under = 80
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"

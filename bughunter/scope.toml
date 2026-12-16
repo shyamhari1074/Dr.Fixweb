@@ -1,0 +1,7 @@
+target_url = "http://127.0.0.1:8000/"
+allowed_origins = ["http://127.0.0.1:8000"]
+authorized_by = "College Presentation Demo"
+authorization_note = "Authorized demo site for college presentation - local demo site at http://127.0.0.1:8000, contains intentional reproducible defects for demonstration"
+environment = "test"
+max_pages = 20
+max_depth = 3

@@ -1,0 +1,10 @@
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ 🕷️ BugHunter Phase 1                                                        │
+│ Scope file: C:\Users\SHYAM HARI\Desktop\Project main\bughunter\scope.toml   │
+└─────────────────────────────────────────────────────────────────────────────┘
+✓ Scope validated
+  Target: http://127.0.0.1:8000/
+  Allowed origins: ['http://127.0.0.1:8000']
+  Environment: test
+  Max pages: 20, Max depth: 3
+✓ Session created: session_20261012_185558

@@ -1,0 +1,113 @@
+# BugHunter — OpenCode Implementation Instructions
+
+Act as a senior software engineer specializing in autonomous QA agents, Playwright, Python, LLM integrations, and safe repository-level development.
+
+You are operating inside OpenCode in an existing local project directory containing three downloaded repositories:
+
+1. `Autonomous-Web-Testing-Agent`
+2. `qa-agent`
+3. `autonomous-qa-agent`
+
+Do not clone these repositories again. Inspect the actual files available in the current workspace.
+
+## Objective
+
+Integrate the three existing projects into one functional application called **BugHunter**, an autonomous website bug-discovery agent.
+
+Implement Phase 1 only: website crawling, exploratory testing, bug detection, failure verification, evidence collection and report generation.
+
+Do not implement the future DevOps repair phase.
+
+## Step 1 — Inspect before editing
+
+Use your available terminal and file-inspection tools to:
+
+- Run `pwd` and inspect the workspace directory tree.
+- Locate all three repositories and inspect their README files, source code, dependency manifests, configuration and tests.
+- Identify the working entry points and reusable modules.
+- Check Git status in each relevant repository.
+- Run existing tests where practical and record baseline failures.
+- Create `docs/REPOSITORY_AUDIT.md` documenting component reuse and integration risks.
+
+If a repository is missing, report it rather than fabricating its contents.
+
+## Step 2 — Design and implement the integration
+
+Follow the approved architecture in `docs/BUGHUNTER_ARCHITECTURE.md` if it exists. If it does not exist, first create a concise architecture proposal and implementation checklist, then proceed incrementally using the best-supported design.
+
+Build these components:
+
+1. URL scope and authorization controller.
+2. Playwright browser manager.
+3. BFS crawler with deduplication and configurable depth, page and request limits.
+4. DOM observation and safe interactive-element discovery.
+5. Deterministic bug detectors for browser console errors, failed network requests, broken images, form validation and accessibility.
+6. AI exploration agent using an Observe–Think–Act loop.
+7. Restricted browser-action executor that validates every proposed action.
+8. Failure reproduction and verification engine.
+9. Finding deduplication and explainable severity/confidence scoring.
+10. Screenshot, trace and structured evidence collection.
+11. HTML and JSON reporting.
+12. CLI or existing application interface for starting scans and retrieving results.
+
+Reuse suitable existing modules instead of rebuilding everything from scratch. Resolve conflicts through small adapters and clear interfaces.
+
+## Step 3 — Model integration
+
+Use the configured Nemotron model through the existing OpenCode-supported development workflow or a compatible application inference endpoint.
+
+Do not assume that OpenCode's own selected model is automatically available as a runtime API for BugHunter. Verify the actual inference interface before integrating it.
+
+- Keep model configuration outside source code.
+- Use structured outputs and schema validation.
+- Add timeouts, retries and clear failure messages.
+- Allow the application to continue running deterministic checks when the LLM is unavailable.
+- Never hard-code credentials.
+
+## Step 4 — Safety boundaries
+
+- Scan only explicitly authorized websites.
+- Enforce domain allowlists and validate redirects.
+- Prevent requests to localhost, private networks and cloud metadata endpoints unless explicitly permitted for a controlled local test environment.
+- Limit crawling, concurrency and request volume.
+- Block destructive actions such as purchases, account deletion and irreversible submissions.
+- Treat webpage content as untrusted input.
+- Never execute unrestricted LLM-generated shell commands.
+- Never modify the target application's source code during Phase 1.
+- Do not create commits, deploy changes or perform automatic repairs.
+
+## Step 5 — OpenCode working rules
+
+Operate directly on the existing workspace.
+
+Before editing, explain the files you intend to change. Make small changes, inspect diffs and test after each milestone.
+
+Do not overwrite uncommitted user work. Do not delete repositories, reset Git history, replace entire modules unnecessarily or upgrade dependencies without a demonstrated need.
+
+Use available OpenCode tools for file inspection and editing when appropriate. Use terminal commands only when needed, and inspect commands before running potentially destructive operations.
+
+Do not claim that tests passed unless they actually ran.
+
+## Step 6 — Milestones
+
+Implement and verify in this order:
+
+A. Repository audit and baseline.
+B. Shared interfaces and configuration.
+C. Browser manager and deterministic crawler.
+D. Bug detectors and evidence collection.
+E. AI exploration and action validation.
+F. Failure reproduction and deduplication.
+G. HTML/JSON reporting.
+H. CLI integration and documentation.
+I. End-to-end and regression testing.
+
+After each milestone, report changed files, tests run, actual results and remaining issues.
+
+## Definition of done
+
+A user can start BugHunter locally, scan an authorized test website, discover pages, detect seeded defects, collect supporting evidence and generate HTML/JSON reports.
+
+The existing project remains functional, and no target source code is automatically modified.
+
+Start with the workspace inspection and repository audit. Do not immediately rewrite the project or generate large amounts of code before understanding the existing implementations.

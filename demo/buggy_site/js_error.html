@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Error - Demo</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; color: #d33; }
+    </style>
+</head>
+<body>
+    <h1>JavaScript Console Error Demo</h1>
+    <p>This page deliberately triggers a JavaScript console error:</p>
+    <script type="text/javascript">
+        // Deliberate error: trying to access property of undefined
+        var obj = null;
+        var result = obj.missingProperty;
+        document.write("This won't execute: result = " + result);
+    </script>
+    <p>Open your browser's developer console to see the error.</p>
+    <hr>
+    <p>Link back: <a href="../index.html">Return to Main</a></p>
+</body>
+</html>
